@@ -1,0 +1,217 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Offline Awareness Tips | CyberAware</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #f4f9f8;
+      color: #222;
+    }
+
+    header {
+      background-color: #1e2b4a;
+      padding: 20px 10%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    nav ul li a:hover {
+      color: #00f2c3;
+    }
+
+    .hero {
+      background: linear-gradient(to right, #00c9ff, #92fe9d);
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      margin-bottom: 10px;
+      color: #1e2b4a;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: #13403f;
+    }
+
+    .tips-section {
+      padding: 50px 10%;
+      background-color: #80eeec;
+    }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    a.tip-card {
+      background-color: #e6f7f5;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+      position: relative;
+      color: inherit;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    a.tip-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+      color: #00c9ff;
+    }
+
+    .tip-card i {
+      font-size: 30px;
+      color: #00c9ff;
+      margin-bottom: 10px;
+      align-self: center;
+      width: 100%;
+      text-align: center;
+    }
+
+    .tip-card h3 {
+      font-size: 18px;
+      color: #1e2b4a;
+      margin-bottom: 10px;
+    }
+
+    .tip-card p {
+      font-size: 14px;
+      color: #333;
+    }
+
+    footer {
+      background-color: #1e2b4a;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      margin-top: 0px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0px);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">CyberAware</div>
+    <nav>
+      <ul>
+        <li><a href="home page.html">Home</a></li>
+        <li><a href="cyber.html">Learn</a></li>
+        <li><a href="#">Quizzes</a></li>
+        <li><a href="stayoffline.html">Tips</a></li>
+        <li><a href="login.html">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Offline Awareness Tips</h1>
+    <p>Stay safe not only online but also in real life – smart habits start offline too!</p>
+  </section>
+
+  <section class="tips-section">
+    <div class="tips-grid">
+      <a href="lock.html" class="tip-card reveal" title="Lock Your Devices">
+        <i class="fas fa-user-lock"></i>
+        <h3>Lock Your Devices</h3>
+        <p>Always lock your phone and laptop when not in use, even at home or school.</p>
+      </a>
+
+      <a href="protect.html" class="tip-card reveal" title="Protect Personal Info">
+        <i class="fas fa-id-card-alt"></i>
+        <h3>Protect Personal Info</h3>
+        <p>Don’t leave your ID cards, passwords, or personal documents lying around.</p>
+      </a>
+
+      <a href="avoid.html" class="tip-card reveal" title="Avoid Sensitive Talks">
+        <i class="fas fa-comments"></i>
+        <h3>Avoid Sensitive Talks</h3>
+        <p>Don’t discuss passwords, PINs, or bank info in public places or with strangers.</p>
+      </a>
+
+      <a href="dispose.html" class="tip-card reveal" title="Dispose Smartly">
+        <i class="fas fa-trash-alt"></i>
+        <h3>Dispose Smartly</h3>
+        <p>Shred or destroy printed confidential info before throwing it out.</p>
+      </a>
+
+      <a href="aware.html" class="tip-card reveal" title="Be Aware of Surroundings">
+        <i class="fas fa-user-check"></i>
+        <h3>Be Aware of Surroundings</h3>
+        <p>Check who is around you when using your devices in public places.</p>
+      </a>
+
+      <a href="secure.html" class="tip-card reveal" title="Secure Your Space">
+        <i class="fas fa-building-lock"></i>
+        <h3>Secure Your Space</h3>
+        <p>Keep your room or workspace locked and avoid unauthorized access to your systems.</p>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2025 CyberAware | Offline Safety Matters Too 🧠🔒
+  </footer>
+
+  <script>
+    // Reveal animation on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    window.addEventListener('scroll', () => {
+      for (let i = 0; i < reveals.length; i++) {
+        const windowHeight = window.innerHeight;
+        const elementTop = reveals[i].getBoundingClientRect().top;
+        const elementVisible = 100;
+
+        if (elementTop < windowHeight - elementVisible) {
+          reveals[i].classList.add('active');
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cyber Shield | CyberAware</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at center, #081229, #000);
+      color: white;
+      overflow-x: hidden;
+    }
+
+    header {
+      background-color: rgba(0,0,0,0.6);
+      padding: 15px 10%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 600;
+      color: #00c9ff;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    nav ul li a:hover {
+      color: #00c9ff;
+    }
+
+    /* Hero / Game UI */
+    .hero {
+      text-align: center;
+      padding-top: 120px;
+    }
+
+    .shield {
+      width: 200px;
+      margin: 20px auto;
+      animation: pulse 2s infinite alternate;
+    }
+
+    @keyframes pulse {
+      from { transform: scale(1); filter: drop-shadow(0 0 10px #00c9ff); }
+      to { transform: scale(1.1); filter: drop-shadow(0 0 30px #00ff88); }
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-top: 20px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: #aee6ff;
+    }
+
+    /* Threats Section */
+    .threats {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 30px;
+      margin: 60px 0;
+      padding: 0 10%;
+    }
+
+    .threat-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(0,200,255,0.3);
+      border-radius: 20px;
+      padding: 30px;
+      width: 220px;
+      text-align: center;
+      transition: 0.3s;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+    }
+
+    .threat-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 0 20px rgba(0,200,255,0.6);
+    }
+
+    .threat-card img {
+      width: 60px;
+      margin-bottom: 15px;
+    }
+
+    .threat-card h3 {
+      color: #00c9ff;
+      margin-bottom: 10px;
+    }
+
+    /* Shield Power Meter */
+    .shield-power {
+      text-align: center;
+      margin: 50px 0;
+    }
+
+    .progress-bar {
+      background: rgba(255,255,255,0.1);
+      border-radius: 30px;
+      width: 60%;
+      margin: 20px auto;
+      height: 30px;
+      overflow: hidden;
+    }
+
+    .progress {
+      height: 100%;
+      background: linear-gradient(to right, #00c9ff, #00ff88);
+      width: 0%;
+      border-radius: 30px 0 0 30px;
+      transition: width 0.5s ease;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 12px 28px;
+      background-color: #00c9ff;
+      color: #081229;
+      text-decoration: none;
+      border-radius: 30px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #00ff88;
+    }
+
+    footer {
+      background-color: rgba(0,0,0,0.6);
+      color: white;
+      padding: 20px;
+      text-align: center;
+      margin-top: 50px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">CyberAware</div>
+    <nav>
+      <ul>
+        <li><a href="home page.html">Home</a></li>
+        <li><a href="cybershield.html">Cyber Shield</a></li>
+        <li><a href="gamified.html">Gamified Learning</a></li>
+        <li><a href="progress.html">Progress Tracker</a></li>
+        <li><a href="login.html">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <img src="https://img.icons8.com/fluency/200/shield.png" alt="Cyber Shield" class="shield">
+    <h1>Activate Your Cyber Shield</h1>
+    <p>Click on threats to neutralize them and power up your shield.</p>
+  </section>
+
+  <!-- Threats -->
+  <section class="threats">
+    <div class="threat-card" onclick="increaseShield(20)">
+      <img src="https://img.icons8.com/fluency/96/email-open.png" alt="Phishing">
+      <h3>Phishing</h3>
+      <p>Recognize fake emails & links.</p>
+    </div>
+    <div class="threat-card" onclick="increaseShield(20)">
+      <img src="https://img.icons8.com/fluency/96/bug.png" alt="Malware">
+      <h3>Malware</h3>
+      <p>Avoid unsafe downloads.</p>
+    </div>
+    <div class="threat-card" onclick="increaseShield(20)">
+      <img src="https://img.icons8.com/fluency/96/virus.png" alt="Ransomware">
+      <h3>Ransomware</h3>
+      <p>Backup files and never pay attackers.</p>
+    </div>
+  </section>
+
+  <!-- Shield Power -->
+  <section class="shield-power">
+    <h2>Shield Power</h2>
+    <div class="progress-bar">
+      <div class="progress" id="shieldProgress"></div>
+    </div>
+    <p id="shieldText">0% Activated</p>
+    <a href="#" class="btn">Boost My Shield</a>
+  </section>
+
+  <footer>
+    &copy; 2025 CyberAware | Cyber Defense Simulator 🔰
+  </footer>
+
+  <script>
+    let shieldLevel = 0;
+    function increaseShield(amount) {
+      shieldLevel = Math.min(100, shieldLevel + amount);
+      document.getElementById('shieldProgress').style.width = shieldLevel + '%';
+      document.getElementById('shieldText').innerText = shieldLevel + '% Activated';
+    }
+  </script>
+
+</body>
+</html>

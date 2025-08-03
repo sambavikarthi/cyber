@@ -1,0 +1,203 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dispose Smartly | CyberAware Simulation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top, #0a2342, #00111a);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 40px 20px;
+      overflow-x: hidden;
+    }
+    header {
+      width: 100%;
+      background: rgba(10, 35, 66, 0.8);
+      padding: 20px 10%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(8px);
+      margin-bottom: 40px;
+    }
+    .logo {
+      font-size: 24px;
+      font-weight: 600;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      padding: 0;
+      margin: 0;
+    }
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav ul li a:hover {
+      color: #00f2c3;
+    }
+    .container {
+      text-align: center;
+      max-width: 350px;
+      margin: 0 auto;
+    }
+    .shred-area {
+      position: relative;
+      width: 100%;
+      height: 260px;
+      border: 2px solid #ff4f4f;
+      background: rgba(255,255,255,0.05);
+      border-radius: 20px;
+      box-shadow: 0 0 30px #ff4f4f, inset 0 0 30px #ff4f4f;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+    .paper {
+      font-size: 100px;
+      color: #ffffff;
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      transition: top 1.5s ease-in, opacity 1.5s ease-in;
+      z-index: 1;
+    }
+    .paper.shredded {
+      top: 180px;
+      opacity: 0;
+    }
+    .shredder {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 60px;
+      background: #ff4f4f;
+      border-top: 3px solid white;
+      font-weight: bold;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 20px #ff4f4f;
+    }
+    button.shred-btn {
+      margin-top: 10px;
+      background: #00f2c3;
+      border: none;
+      border-radius: 30px;
+      padding: 15px 40px;
+      font-size: 18px;
+      font-weight: 600;
+      color: #0a2342;
+      cursor: pointer;
+      box-shadow: 0 0 20px #00f2c3;
+      transition: 0.3s ease;
+    }
+    button.shred-btn:hover {
+      background: #00d4a0;
+    }
+    .message {
+      margin-top: 20px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #ff4f4f;
+      min-height: 2em;
+      transition: color 0.5s ease;
+    }
+    .message.safe {
+      color: #00ff99;
+    }
+    .score {
+      margin-top: 20px;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #00f2c3;
+    }
+    footer {
+      margin-top: 60px;
+      background: rgba(10, 35, 66, 0.8);
+      text-align: center;
+      padding: 20px;
+      width: 100%;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">CyberAware</div>
+    <nav>
+      <ul>
+        <li><a href="home page.html">Home</a></li>
+        <li><a href="stayoffline.html">Tips</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="container">
+    <div class="shred-area" id="shredArea">
+      <i class="fas fa-file-alt paper" id="paperIcon"></i>
+      <div class="shredder">SHREDDER</div>
+    </div>
+    <button class="shred-btn" id="shredBtn">Shred Now</button>
+    <div class="message" id="message">⚠️ Confidential info is exposed! Shred it safely.</div>
+    <div class="score" id="score">Cyber Awareness Score: 0</div>
+  </div>
+
+  <footer>
+    &copy; 2025 CyberAware | Dispose Smartly 🧠🗑️
+  </footer>
+
+  <script>
+  // Load persistent score
+  let score = Number(localStorage.getItem('cyberScore')) || 0;
+  let shredded = false;
+
+  const paperIcon = document.getElementById('paperIcon');
+  const shredBtn = document.getElementById('shredBtn');
+  const message = document.getElementById('message');
+  const scoreDisplay = document.getElementById('score');
+
+  // Show current score on load
+  scoreDisplay.textContent = "Cyber Awareness Score: " + score;
+
+  shredBtn.addEventListener('click', () => {
+    if (shredded) return;
+
+    paperIcon.classList.add('shredded');
+    message.textContent = '✅ Confidential info destroyed safely!';
+    message.classList.add('safe');
+
+    score += 10; // increment score by 10 once
+    localStorage.setItem('cyberScore', score);
+    scoreDisplay.textContent = "Cyber Awareness Score: " + score;
+
+    shredded = true;
+    shredBtn.disabled = true; // disable after use
+
+    // Redirect to next activity after 2 seconds
+    setTimeout(() => {
+      window.location.href = "aware.html"; // Change to your next page URL
+    }, 2000);
+  });
+</script>
+
+
+</body>
+</html>

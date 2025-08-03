@@ -1,0 +1,200 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Protect Personal Info | CyberAware Simulation</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    rel="stylesheet"
+  />
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: radial-gradient(circle at top, #0a2342, #00111a);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 40px 20px;
+      overflow-x: hidden;
+    }
+    header {
+      width: 100%;
+      background: rgba(10, 35, 66, 0.8);
+      padding: 20px 10%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(8px);
+      margin-bottom: 40px;
+    }
+    .logo {
+      font-size: 24px;
+      font-weight: 600;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      padding: 0;
+      margin: 0;
+    }
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav ul li a:hover {
+      color: #00f2c3;
+    }
+    .container {
+      text-align: center;
+      max-width: 350px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .info-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 2px solid #ff4f4f;
+      border-radius: 20px;
+      width: 250px;
+      height: 250px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 0 30px #ff4f4f, inset 0 0 30px #ff4f4f;
+      position: relative;
+      margin-bottom: 20px;
+      transition: all 0.5s ease;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .info-box.safe {
+      border-color: #00ff99;
+      box-shadow: 0 0 30px #00ff99, inset 0 0 30px #00ff99;
+    }
+    .icon {
+      font-size: 90px;
+      color: #00c9ff;
+    }
+    .secure-btn {
+      margin-top: 10px;
+      background: #00f2c3;
+      border: none;
+      border-radius: 30px;
+      padding: 15px 40px;
+      font-size: 18px;
+      font-weight: 600;
+      color: #0a2342;
+      cursor: pointer;
+      box-shadow: 0 0 20px #00f2c3;
+      transition: 0.3s ease;
+    }
+    .secure-btn:hover {
+      background: #00d4a0;
+    }
+    .message {
+      margin-top: 20px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #ff4f4f;
+      min-height: 2em;
+      transition: color 0.5s ease;
+    }
+    .message.safe {
+      color: #00ff99;
+    }
+    .score {
+      margin-top: 20px;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #00f2c3;
+    }
+    footer {
+      margin-top: 60px;
+      background: rgba(10, 35, 66, 0.8);
+      text-align: center;
+      padding: 20px;
+      width: 100%;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">CyberAware</div>
+    <nav>
+      <ul>
+        <li><a href="home page.html">Home</a></li>
+        <li><a href="stayoffline.html">Tips</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="container">
+    <div class="info-box" id="infoBox">
+      <i class="fas fa-id-card icon"></i>
+      <p>Your personal info is exposed!</p>
+    </div>
+    <button class="secure-btn" id="secureBtn">Protect Info</button>
+    <div class="message" id="message">⚠️ Personal info vulnerable! Protect it now.</div>
+    <div class="score" id="score">Cyber Awareness Score: 0</div>
+  </div>
+
+  <footer>
+    &copy; 2025 CyberAware | Protect Personal Info 🧠🆔
+  </footer>
+
+  <script>
+    let score = 0;
+    let secured = false;
+    const infoBox = document.getElementById("infoBox");
+    const secureBtn = document.getElementById("secureBtn");
+    const message = document.getElementById("message");
+    const scoreDisplay = document.getElementById("score");
+
+    secureBtn.addEventListener("click", () => {
+      if (secured) return;
+
+      infoBox.classList.add("safe");
+      message.textContent = "✅ Personal info secured! Stay safe.";
+      message.classList.add("safe");
+      score = 10;
+      scoreDisplay.textContent = "Cyber Awareness Score: " + score;
+      secured = true;
+
+      // Save score to localStorage under user
+      let user = JSON.parse(localStorage.getItem("user"));
+      if (user) {
+        if (!user.scores) user.scores = [];
+        user.scores.push({ activity: "Protect Personal Info", score: 10 });
+        localStorage.setItem("user", JSON.stringify(user));
+      }
+
+      // Redirect after 2 seconds to next activity page (change URL as needed)
+      setTimeout(() => {
+        window.location.href = "avoid.html"; // change to your actual next page
+      }, 2000);
+    });
+
+    // On page load, show total score from localStorage (optional)
+    window.addEventListener("load", () => {
+      let user = JSON.parse(localStorage.getItem("user"));
+      if (user && user.scores) {
+        const totalScore = user.scores.reduce((acc, cur) => acc + cur.score, 0);
+        scoreDisplay.textContent = "Cyber Awareness Score: " + totalScore;
+      }
+    });
+  </script>
+</body>
+</html>

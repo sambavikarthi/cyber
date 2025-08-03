@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberGuard Love | Gamified Cyber Awareness</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --cyber-neon: #0ff0fc;
+            --cyber-pink: #ff2a6d;
+            --cyber-purple: #d300c5;
+            --cyber-dark: #01012b;
+            --cyber-bg: url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            --cyber-card: rgba(1, 1, 43, 0.85);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Rajdhani', 'Orbitron', sans-serif;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Orbitron:wght@500&display=swap');
+
+        body {
+            background: var(--cyber-bg) no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(1, 1, 43, 0.9) 0%, rgba(213, 0, 197, 0.3) 100%);
+            z-index: -1;
+        }
+
+        .cyber-love-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px;
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 30px;
+            min-height: 100vh;
+        }
+
+        /* Cyber Love Header */
+        .cyber-love-header {
+            grid-column: 1 / -1;
+            text-align: center;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cyber-love-header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            background: linear-gradient(90deg, var(--cyber-neon), var(--cyber-pink));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 10px rgba(0, 240, 252, 0.3);
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .cyber-love-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Main Content Area */
+        .cyber-content {
+            background-color: var(--cyber-card);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(0, 240, 252, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cyber-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 30%, rgba(0, 240, 252, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        /* Cyber Love Chatbot */
+        .cyber-love-chatbot {
+            background-color: var(--cyber-card);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            height: 75vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(0, 240, 252, 0.1);
+        }
+
+        .cyber-love-chatbot::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at center, rgba(255, 42, 109, 0.05) 0%, transparent 70%);
+            animation: rotate 60s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Chat Header */
+        .cyber-love-chat-header {
+            background: linear-gradient(90deg, var(--cyber-dark), var(--cyber-purple));
+            color: white;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cyber-love-chat-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--cyber-neon), transparent);
+        }
+
+        .cyber-love-chat-header img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--cyber-neon);
+            box-shadow: 0 0 15px var(--cyber-neon);
+        }
+
+        .cyber-love-chat-header h3 {
+            font-weight: 600;
+            font-size: 1.3rem;
+            background: linear-gradient(90deg, var(--cyber-neon), var(--cyber-pink));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .cyber-love-status {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .cyber-love-status-dot {
+            width: 12px;
+            height: 12px;
+            background-color: var(--cyber-neon);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--cyber-neon);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.7; }
+        }
+
+        /* Chat Messages */
+        .cyber-love-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            position: relative;
+        }
+
+        /* Message Bubbles */
+        .cyber-message {
+            max-width: 80%;
+            padding: 15px 20px;
+            border-radius: 25px;
+            line-height: 1.5;
+            position: relative;
+            animation: fadeInUp 0.4s ease-out;
+            font-size: 0.95rem;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .cyber-bot-message {
+            background: linear-gradient(135deg, rgba(1, 1, 43, 0.8) 0%, rgba(48, 0, 71, 0.8) 100%);
+            border: 1px solid rgba(0, 240, 252, 0.2);
+            border-radius: 0 25px 25px 25px;
+            align-self: flex-start;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .cyber-user-message {
+            background: linear-gradient(135deg, var(--cyber-pink) 0%, var(--cyber-purple) 100%);
+            color: white;
+            border-radius: 25px 0 25px 25px;
+            align-self: flex-end;
+            box-shadow: 0 5px 15px rgba(255, 42, 109, 0.3);
+        }
+
+        /* Typing Indicator */
+        .cyber-typing {
+            display: flex;
+            gap: 8px;
+            padding: 12px 20px;
+            background: rgba(1, 1, 43, 0.7);
+            border-radius: 25px;
+            width: fit-content;
+            border: 1px solid rgba(0, 240, 252, 0.2);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .cyber-typing-dot {
+            width: 10px;
+            height: 10px;
+            background-color: var(--cyber-neon);
+            border-radius: 50%;
+            animation: bounce 1.5s infinite ease-in-out;
+            box-shadow: 0 0 5px var(--cyber-neon);
+        }
+
+        .cyber-typing-dot:nth-child(1) { animation-delay: 0s; }
+        .cyber-typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .cyber-typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes bounce {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-8px); }
+        }
+
+        /* Quick Replies */
+        .cyber-quick-replies {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 15px 20px;
+            background: rgba(1, 1, 43, 0.7);
+            border-top: 1px solid rgba(0, 240, 252, 0.1);
+        }
+
+        .cyber-quick-reply {
+            background: rgba(0, 240, 252, 0.1);
+            border: 1px solid rgba(0, 240, 252, 0.3);
+            border-radius: 25px;
+            padding: 10px 18px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: var(--cyber-neon);
+            backdrop-filter: blur(5px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cyber-quick-reply::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 240, 252, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .cyber-quick-reply:hover {
+            background: rgba(0, 240, 252, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 240, 252, 0.2);
+        }
+
+        .cyber-quick-reply:hover::before {
+            left: 100%;
+        }
+
+        /* Chat Input */
+        .cyber-love-input {
+            display: flex;
+            padding: 15px 20px;
+            background: rgba(1, 1, 43, 0.7);
+            border-top: 1px solid rgba(0, 240, 252, 0.1);
+            position: relative;
+        }
+
+        .cyber-love-input::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--cyber-neon), transparent);
+        }
+
+        #cyber-user-input {
+            flex: 1;
+            padding: 15px 20px;
+            background: rgba(1, 1, 43, 0.5);
+            border: 1px solid rgba(0, 240, 252, 0.3);
+            border-radius: 30px;
+            outline: none;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        #cyber-user-input:focus {
+            border-color: var(--cyber-neon);
+            box-shadow: 0 0 15px rgba(0, 240, 252, 0.3);
+        }
+
+        #cyber-send-btn {
+            background: linear-gradient(135deg, var(--cyber-pink) 0%, var(--cyber-purple) 100%);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            margin-left: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 5px 15px rgba(255, 42, 109, 0.3);
+        }
+
+        #cyber-send-btn:hover {
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 0 8px 20px rgba(255, 42, 109, 0.5);
+        }
+
+        /* Reward Elements */
+        .cyber-reward {
+            position: absolute;
+            pointer-events: none;
+            z-index: 10;
+            animation: floatUp 3s ease-out forwards;
+            opacity: 0.9;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.5); opacity: 1; }
+            100% { transform: translateY(-100px) scale(1.2); opacity: 0; }
+        }
+
+        /* Gamification Panel */
+        .cyber-gamification {
+            background: var(--cyber-card);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(0, 240, 252, 0.1);
+        }
+
+        .cyber-gamification h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, var(--cyber-neon), var(--cyber-pink));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-align: center;
+        }
+
+        .cyber-badges {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .cyber-badge {
+            background: rgba(0, 240, 252, 0.1);
+            border: 1px solid rgba(0, 240, 252, 0.3);
+            border-radius: 10px;
+            padding: 15px 10px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cyber-badge::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 240, 252, 0.1) 0%, transparent 70%);
+            transform: rotate(45deg);
+            transition: 0.5s;
+        }
+
+        .cyber-badge:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 240, 252, 0.2);
+            border-color: var(--cyber-neon);
+        }
+
+        .cyber-badge:hover::before {
+            left: 100%;
+            top: 100%;
+        }
+
+        .cyber-badge i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, var(--cyber-neon), var(--cyber-pink));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .cyber-badge p {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        .cyber-progress {
+            margin-top: 30px;
+        }
+
+        .cyber-progress h4 {
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .cyber-progress-bar {
+            height: 10px;
+            background: rgba(0, 240, 252, 0.1);
+            border-radius: 5px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .cyber-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--cyber-pink), var(--cyber-purple));
+            width: 45%;
+            border-radius: 5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cyber-progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            animation: progressShine 2s infinite;
+        }
+
+        @keyframes progressShine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Cyber Mini-Games */
+        .cyber-mini-games {
+            margin-top: 30px;
+        }
+
+        .cyber-game {
+            background: rgba(0, 240, 252, 0.05);
+            border: 1px dashed rgba(0, 240, 252, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .cyber-game:hover {
+            background: rgba(0, 240, 252, 0.1);
+            border-style: solid;
+            transform: translateY(-3px);
+        }
+
+        .cyber-game h5 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            color: var(--cyber-neon);
+        }
+
+        .cyber-game p {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        /* Floating Cyber Elements */
+        .cyber-floating {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .cyber-floating-element {
+            position: absolute;
+            background: rgba(0, 240, 252, 0.1);
+            border: 1px solid rgba(0, 240, 252, 0.3);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(50px, 50px) rotate(90deg); }
+            50% { transform: translate(100px, 0) rotate(180deg); }
+            75% { transform: translate(50px, -50px) rotate(270deg); }
+            100% { transform: translate(0, 0) rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .cyber-love-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .cyber-gamification {
+                margin-top: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cyber-floating">
+        <div class="cyber-floating-element" style="width: 200px; height: 200px; top: -50px; left: -50px; animation-duration: 30s;"></div>
+        <div class="cyber-floating-element" style="width: 300px; height: 300px; bottom: -100px; right: -100px; animation-duration: 40s;"></div>
+    </div>
+
+    <div class="cyber-love-container">
+        <!-- Header -->
+        <header class="cyber-love-header">
+            <h1><i class="fas fa-shield-alt"></i> CyberGuard Love</h1>
+            <p>Where cybersecurity meets delight - Learn, play, and earn beautiful rewards while staying safe online</p>
+        </header>
+
+        <!-- Main Chatbot -->
+        <div class="cyber-love-chatbot">
+            <!-- Chat Header -->
+            <div class="cyber-love-chat-header">
+                <img src="https://i.imgur.com/JR6xXWv.png" alt="CyberBot Avatar">
+                <h3>CyberGuard</h3>
+                <div class="cyber-love-status">
+                    <div class="cyber-love-status-dot"></div>
+                    <span>Always with you</span>
+                </div>
+            </div>
+
+            <!-- Chat Messages -->
+            <div class="cyber-love-messages" id="cyber-messages">
+                <!-- Initial Bot Message -->
+                <div class="cyber-message cyber-bot-message">
+                    <p>✨ <strong>Hello, beautiful human!</strong> I'm CyberGuard, your digital protector and friend.</p>
+                    <p>🌸 Today, we'll make cybersecurity <strong>fun and rewarding</strong>! Every step you take earns you stars, hearts, and flowers!</p>
+                    <p>💖 What cyber issue would you like to explore today?</p>
+                </div>
+
+                <!-- Example Reward Message -->
+                <div class="cyber-message cyber-bot-message">
+                    <p>🎉 <strong>You earned 3 sparkly stars!</strong> ⭐⭐⭐</p>
+                    <p>🌼 Here's a flower for your journey: <span style="color: #ff2a6d;">✿</span></p>
+                </div>
+            </div>
+
+            <!-- Quick Replies -->
+            <div class="cyber-quick-replies">
+                <div class="cyber-quick-reply"><i class="fas fa-fish"></i> Phishing</div>
+                <div class="cyber-quick-reply"><i class="fas fa-lock"></i> Passwords</div>
+                <div class="cyber-quick-reply"><i class="fas fa-virus"></i> Malware</div>
+                <div class="cyber-quick-reply"><i class="fas fa-heart"></i> Love Scams</div>
+            </div>
+
+            <!-- Chat Input -->
+            <div class="cyber-love-input">
+                <input type="text" id="cyber-user-input" placeholder="Type your cyber concern...">
+                <button id="cyber-send-btn"><i class="fas fa-heart"></i></button>
+            </div>
+        </div>
+
+        <!-- Gamification Panel -->
+        <div class="cyber-gamification">
+            <h3><i class="fas fa-gamepad"></i> Your Cyber Love Garden</h3>
+            
+            <div class="cyber-badges">
+                <div class="cyber-badge">
+                    <i class="fas fa-star"></i>
+                    <p>Starter Star</p>
+                </div>
+                <div class="cyber-badge">
+                    <i class="fas fa-heart"></i>
+                    <p>First Heart</p>
+                </div>
+                <div class="cyber-badge">
+                    <i class="fas fa-lock-open"></i>
+                    <p>Password Pro</p>
+                </div>
+                <div class="cyber-badge">
+                    <i class="fas fa-shield-alt"></i>
+                    <p>Basic Shield</p>
+                </div>
+                <div class="cyber-badge">
+                    <i class="fas fa-bug"></i>
+                    <p>Malware Hunter</p>
+                </div>
+                <div class="cyber-badge">
+                    <i class="fas fa-user-secret"></i>
+                    <p>Scam Spotter</p>
+                </div>
+            </div>
+
+            <div class="cyber-progress">
+                <h4>Your Cyber Love Level <span>45%</span></h4>
+                <div class="cyber-progress-bar">
+                    <div class="cyber-progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="cyber-mini-games">
+                <h4><i class="fas fa-robot"></i> Mini Cyber Games</h4>
+                
+                <div class="cyber-game">
+                    <h5><i class="fas fa-fish"></i> Phishing Frenzy</h5>
+                    <p>Spot fake emails in this timed challenge!</p>
+                </div>
+
+                <div class="cyber-game">
+                    <h5><i class="fas fa-lock"></i> Password Power</h5>
+                    <p>Build the strongest password and earn hearts!</p>
+                </div>
+
+                <div class="cyber-game">
+                    <h5><i class="fas fa-shield-alt"></i> Defense Dance</h5>
+                    <p>Protect your digital castle from invaders.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const messagesContainer = document.getElementById('cyber-messages');
+            const userInput = document.getElementById('cyber-user-input');
+            const sendBtn = document.getElementById('cyber-send-btn');
+            const quickReplies = document.querySelectorAll('.cyber-quick-reply');
+
+            // Reward emojis
+            const rewards = ['⭐', '🌟', '💖', '🌸', '🌼', '🌺', '🌹', '💮', '🏵️', '✿'];
+
+            // Add user message to chat
+            function addUserMessage(text) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'cyber-message cyber-user-message';
+                messageDiv.innerHTML = `<p>${text}</p>`;
+                messagesContainer.appendChild(messageDiv);
+                userInput.value = '';
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                
+                // Show typing indicator
+                showTyping();
+                
+                // Simulate bot response after delay
+                setTimeout(() => {
+                    removeTyping();
+                    addBotResponse(text);
+                    
+                    // Add random rewards
+                    if(Math.random() > 0.5) {
+                        setTimeout(() => {
+                            addReward();
+                        }, 500);
+                    }
+                }, 1500 + Math.random() * 1000);
+            }
+
+            // Show typing indicator
+            function showTyping() {
+                const typingDiv = document.createElement('div');
+                typingDiv.className = 'cyber-typing';
+                typingDiv.id = 'cyber-typing';
+                typingDiv.innerHTML = `
+                    <div class="cyber-typing-dot"></div>
+                    <div class="cyber-typing-dot"></div>
+                    <div class="cyber-typing-dot"></div>
+                `;
+                messagesContainer.appendChild(typingDiv);
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            }
+
+            // Remove typing indicator
+            function removeTyping() {
+                const typing = document.getElementById('cyber-typing');
+                if (typing) typing.remove();
+            }
+
+            // Add bot response
+            function addBotResponse(userMessage) {
+                let response = "";
+                const randomCompliment = ["Sweet friend", "Dear protector", "Lovely human", "Beautiful soul", "Amazing learner"][Math.floor(Math.random() * 5)];
+                
+                if (userMessage.toLowerCase().includes('phish') || userMessage.includes('email')) {
+                    response = `💌 <strong>${randomCompliment}, let's tackle phishing!</strong><br><br>
+                    🌟 <strong>3 golden rules:</strong><br>
+                    1. Check sender addresses carefully<br>
+                    2. Never click suspicious links<br>
+                    3. When in doubt, verify separately<br><br>
+                    💐 Here's a flower for your wisdom: ${rewards[Math.floor(Math.random() * rewards.length)]}`;
+                } 
+                else if (userMessage.toLowerCase().includes('password') || userMessage.includes('login')) {
+                    response = `🔑 <strong>${randomCompliment}, passwords are like secret love letters!</strong><br><br>
+                    💖 <strong>Create strong ones:</strong><br>
+                    1. Use 12+ characters with mix of types<br>
+                    2. Try passphrases (ILoveCyberSecurity2023!)<br>
+                    3. Use a password manager<br><br>
+                    ⭐ You earned 2 stars for learning this!`;
+                }
+                else {
+                    response = `🌸 <strong>${randomCompliment}, I'm here to help!</strong><br><br>
+                    Could you describe your concern with more details?<br>
+                    (Like "I received a suspicious text" or "My friend got hacked")<br><br>
+                    🌼 Here's a flower for your patience: ${rewards[Math.floor(Math.random() * rewards.length)]}`;
+                }
+
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'cyber-message cyber-bot-message';
+                messageDiv.innerHTML = `<p>${response}</p>`;
+                messagesContainer.appendChild(messageDiv);
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            }
+
+            // Add floating reward
+            function addReward() {
+                const reward = document.createElement('div');
+                reward.className = 'cyber-reward';
+                reward.innerHTML = rewards[Math.floor(Math.random() * rewards.length)];
+                reward.style.left = `${10 + Math.random() * 80}%`;
+                reward.style.fontSize = `${20 + Math.random() * 30}px`;
+                reward.style.color = `hsl(${Math.random() * 360}, 80%, 60%)`;
+                
+                messagesContainer.appendChild(reward);
+                
+                setTimeout(() => {
+                    reward.remove();
+                }, 3000);
+            }
+
+            // Event listeners
+            sendBtn.addEventListener('click', () => {
+                if (userInput.value.trim() !== '') {
+                    addUserMessage(userInput.value);
+                }
+            });
+
+            userInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter' && userInput.value.trim() !== '') {
+                    addUserMessage(userInput.value);
+                }
+            });
+
+            quickReplies.forEach(reply => {
+                reply.addEventListener('click', () => {
+                    addUserMessage(reply.textContent.replace(/[^a-zA-Z ]/g, '').trim());
+                });
+            });
+
+            // Initial rewards
+            setTimeout(() => {
+                addReward();
+                setTimeout(addReward, 500);
+                setTimeout(addReward, 1000);
+            }, 2000);
+        });
+    </script>
+</body>
+</html>

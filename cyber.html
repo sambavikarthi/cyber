@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Learn | CyberAware</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to right, #0a2342, #00b8a9);
+      color: white;
+    }
+
+    header {
+      background-color: rgba(10, 35, 66, 0.9);
+      padding: 20px 10%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    nav ul li a:hover {
+      color: #00f2c3;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 70px 20px;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+
+    .scenario-section {
+      padding: 50px 10%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .scenario-card {
+      background: rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 25px;
+      text-align: center;
+      transition: transform 0.3s;
+    }
+
+    .scenario-card:hover {
+      transform: translateY(-10px);
+      background: rgba(255,255,255,0.15);
+    }
+
+    .scenario-card i {
+      font-size: 40px;
+      margin-bottom: 15px;
+      color: #00f2c3;
+    }
+
+    .scenario-card h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .scenario-card p {
+      font-size: 14px;
+      opacity: 0.85;
+    }
+
+    .scenario-card a {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 18px;
+      background: #00f2c3;
+      color: #0a2342;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .scenario-card a:hover {
+      background: #92fe9d;
+    }
+
+    footer {
+      background-color: rgba(10, 35, 66, 0.9);
+      color: white;
+      padding: 20px;
+      text-align: center;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">CyberAware</div>
+    <nav>
+      <ul>
+        <li><a href="home page.html">Home</a></li>
+        <li><a href="cyber.html">Learn</a></li>
+        <li><a href="quizzes.html">Quizzes</a></li>
+        <li><a href="stayoffline.html">Tips</a></li>
+        <li><a href="login.html">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Learn Through Scenarios</h1>
+    <p>Experience real-life cyber situations and make the right choices!</p>
+  </section>
+
+  <section class="scenario-section">
+    <!-- Existing Scenarios -->
+    <div class="scenario-card">
+      <i class="fas fa-envelope-open-text"></i>
+      <h3>Phishing Email</h3>
+      <p>You receive an email claiming you won a prize. What will you do?</p>
+      <a href="phising.html">Start Simulation</a>
+    </div>
+
+    <div class="scenario-card">
+      <i class="fas fa-wifi"></i>
+      <h3>Public Wi-Fi</h3>
+      <p>You're at a cafe with free Wi-Fi. Will you log in to your bank?</p>
+      <a href="publicwifi.html">Start Simulation</a>
+    </div>
+
+    <div class="scenario-card">
+      <i class="fas fa-usb"></i>
+      <h3>Found USB Drive</h3>
+      <p>You found a USB at school. Do you plug it into your laptop?</p>
+      <a href="usb.html">Start Simulation</a>
+    </div>
+
+    <!-- Added Scenarios -->
+    <div class="scenario-card">
+      <i class="fas fa-mobile-alt"></i>
+      <h3>Mobile Security</h3>
+      <p>Learn how to secure your smartphone from malware and threats.</p>
+      <a href="mobile.html">Start Simulation</a>
+    </div>
+
+    <div class="scenario-card">
+      <i class="fas fa-key"></i>
+      <h3>Password Safety</h3>
+      <p>Discover how to create strong and secure passwords.</p>
+      <a href="password.html">Start Simulation</a>
+    </div>
+
+    <div class="scenario-card">
+      <i class="fas fa-user-secret"></i>
+      <h3>Social Media Risks</h3>
+      <p>Understand the dangers of oversharing and fake profiles online.</p>
+      <a href="social.html">Start Simulation</a>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2025 CyberAware | Learn Smart, Stay Safe 🧠💻
+  </footer>
+
+</body>
+</html>

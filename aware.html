@@ -1,0 +1,222 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Be Aware of Surroundings | CyberAware Simulation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top, #0a2342, #00111a);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 40px 20px;
+      overflow-x: hidden;
+    }
+
+    header {
+      width: 100%;
+      background: rgba(10, 35, 66, 0.8);
+      padding: 20px 10%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(8px);
+      margin-bottom: 40px;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      padding: 0;
+      margin: 0;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    nav ul li a:hover {
+      color: #00f2c3;
+    }
+
+    .container {
+      text-align: center;
+      max-width: 350px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .device-area {
+      background: rgba(255,255,255,0.05);
+      border: 2px solid #ff4f4f;
+      border-radius: 20px;
+      width: 250px;
+      height: 250px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 0 30px #ff4f4f, inset 0 0 30px #ff4f4f;
+      position: relative;
+      margin-bottom: 20px;
+      transition: all 0.5s ease;
+    }
+
+    .device-area.safe {
+      border-color: #00ff99;
+      box-shadow: 0 0 30px #00ff99, inset 0 0 30px #00ff99;
+    }
+
+    .device-icon {
+      font-size: 120px;
+      color: #00c9ff;
+      z-index: 2;
+    }
+
+    .spy {
+      position: absolute;
+      top: -50px;
+      font-size: 60px;
+      opacity: 0;
+      animation: spyPeek 3s infinite;
+      color: #ff4f4f;
+      z-index: 1;
+    }
+
+    @keyframes spyPeek {
+      0% {opacity: 0; transform: translateY(-30px);}
+      50% {opacity: 1; transform: translateY(0);}
+      100% {opacity: 0; transform: translateY(-30px);}
+    }
+
+    .look-btn {
+      margin-top: 10px;
+      background: #00f2c3;
+      border: none;
+      border-radius: 30px;
+      padding: 15px 40px;
+      font-size: 18px;
+      font-weight: 600;
+      color: #0a2342;
+      cursor: pointer;
+      box-shadow: 0 0 20px #00f2c3;
+      transition: 0.3s ease;
+    }
+
+    .look-btn:hover {
+      background: #00d4a0;
+    }
+
+    .message {
+      margin-top: 20px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #ff4f4f;
+      min-height: 2em;
+      transition: color 0.5s ease;
+    }
+
+    .message.safe {
+      color: #00ff99;
+    }
+
+    .score {
+      margin-top: 20px;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #00f2c3;
+    }
+
+    footer {
+      margin-top: 60px;
+      background: rgba(10, 35, 66, 0.8);
+      text-align: center;
+      padding: 20px;
+      width: 100%;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">CyberAware</div>
+    <nav>
+      <ul>
+        <li><a href="home page.html">Home</a></li>
+        <li><a href="stayoffline.html">Tips</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="container">
+    <div class="device-area" id="deviceArea">
+      <i class="fas fa-laptop device-icon"></i>
+      <div class="spy" id="spy">👀</div>
+    </div>
+    <button class="look-btn" id="lookBtn">Look Around</button>
+    <div class="message" id="message">⚠️ Someone might be watching! Stay alert.</div>
+    <div class="score" id="score">Cyber Awareness Score: 0</div>
+  </div>
+
+  <footer>
+    &copy; 2025 CyberAware | Be Aware of Surroundings 🧠👀
+  </footer>
+
+  <script>
+    // Load score from localStorage or start at 0
+    let score = Number(localStorage.getItem('cyberScore')) || 0;
+    let looked = false; // to ensure score increases once
+
+    const spy = document.getElementById('spy');
+    const deviceArea = document.getElementById('deviceArea');
+    const lookBtn = document.getElementById('lookBtn');
+    const message = document.getElementById('message');
+    const scoreDisplay = document.getElementById('score');
+
+    // Display current score on load
+    scoreDisplay.textContent = "Cyber Awareness Score: " + score;
+
+    lookBtn.addEventListener('click', () => {
+      if (looked) return;
+
+      // Animate hiding the spy emoji
+      spy.style.transition = 'opacity 1s ease';
+      spy.style.opacity = 0;
+      setTimeout(() => {
+        spy.style.display = 'none';
+      }, 1000);
+
+      deviceArea.classList.add('safe');
+      message.textContent = '✅ You are safe. No one is watching!';
+      message.classList.add('safe');
+
+      // Increase score and save
+      score += 10;
+      localStorage.setItem('cyberScore', score);
+      scoreDisplay.textContent = "Cyber Awareness Score: " + score;
+
+      lookBtn.disabled = true;
+      looked = true;
+    });
+  </script>
+
+</body>
+</html>

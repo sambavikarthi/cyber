@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cyber Crisis | Neon Cyberpunk Story</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    /* Base */
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0d0f1a, #1c1032);
+      color: #00f0ff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 0 10%;
+      user-select: none;
+    }
+
+    header {
+      padding: 25px 0;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 500;
+      font-size: 2.2rem;
+      color: #00f0ff;
+      text-align: center;
+      letter-spacing: 4px;
+      text-shadow: 0 0 12px #00f0ff, 0 0 20px #ff00fc;
+      margin-bottom: 30px;
+    }
+
+    /* Story container with holographic effect */
+    #story-container {
+      background: rgba(15, 15, 30, 0.6);
+      border-radius: 25px;
+      box-shadow:
+        inset 0 0 30px #00f0ff88,
+        0 0 40px #ff00fcaa;
+      padding: 35px 45px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      max-width: 700px;
+      margin: 0 auto 50px auto;
+      backdrop-filter: blur(12px);
+    }
+
+    /* Story text */
+    #story-text {
+      font-size: 1.3rem;
+      line-height: 1.6;
+      margin-bottom: 40px;
+      color: #00e6ff;
+      text-shadow: 0 0 5px #00f0ffbb;
+      min-height: 130px;
+    }
+
+    /* Choices container */
+    #choices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 25px;
+      justify-content: center;
+    }
+
+    /* Choice buttons */
+    .choice-btn {
+      background: transparent;
+      border: 2px solid #00f0ff;
+      color: #00f0ff;
+      padding: 15px 30px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      min-width: 180px;
+      text-align: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 15px #00f0ff88;
+      user-select: none;
+    }
+
+    .choice-btn:hover {
+      background: #00f0ff;
+      color: #1c1032;
+      box-shadow:
+        0 0 20px #00f0ff,
+        0 0 30px #ff00fccc;
+      transform: scale(1.05);
+    }
+
+    /* Progress */
+    #progress {
+      font-family: 'Orbitron', sans-serif;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 25px;
+      color: #ff00fc;
+      letter-spacing: 2px;
+      text-shadow:
+        0 0 8px #ff00fcaa,
+        0 0 15px #00f0ffaa;
+      user-select: none;
+    }
+
+    /* Badge */
+    #badge {
+      display: none;
+      text-align: center;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #00fffc;
+      letter-spacing: 1.5px;
+      text-shadow:
+        0 0 20px #00fffccc,
+        0 0 40px #ff00fcff;
+      margin-top: 20px;
+      user-select: none;
+      animation: glow 2.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      0% {
+        text-shadow:
+          0 0 20px #00fffccc,
+          0 0 40px #ff00fcff;
+      }
+      100% {
+        text-shadow:
+          0 0 40px #00fffccc,
+          0 0 80px #ff00fcff;
+      }
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px 0 10px 0;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.9rem;
+      color: #00f0ff99;
+      user-select: none;
+      letter-spacing: 2px;
+      text-shadow: 0 0 8px #00f0ff33;
+    }
+
+    /* Responsive */
+    @media(max-width: 700px) {
+      body {
+        padding: 0 5%;
+      }
+      #story-container {
+        padding: 25px 30px;
+      }
+      .choice-btn {
+        min-width: 140px;
+        padding: 12px 25px;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>CYBERAWARE</header>
+
+  <div id="story-container">
+    <div id="progress">Progress: 0 / 4</div>
+    <div id="story-text">Loading story...</div>
+    <div id="choices"></div>
+    <div id="badge">🏆 BADGE EARNED: CYBER DEFENDER!</div>
+  </div>
+
+  <footer>&copy; 2025 CyberAware | Stay Safe, Stay Smart 🔐</footer>
+
+  <script>
+    const storyNodes = {
+      start: {
+        text: "You receive an email from your bank asking to verify your account details urgently. What do you do?",
+        choices: [
+          { text: "Click the link and enter details", next: "phishingFail" },
+          { text: "Ignore and verify via official bank app", next: "safeStep" }
+        ]
+      },
+      phishingFail: {
+        text: "Oh no! It was a phishing email! Your account is compromised. Game over.",
+        choices: [
+          { text: "Restart Story", next: "start" }
+        ]
+      },
+      safeStep: {
+        text: "Good job! You avoided a phishing scam. Later, your computer starts behaving strangely. What do you do?",
+        choices: [
+          { text: "Run antivirus scan immediately", next: "scanSuccess" },
+          { text: "Ignore and keep using the computer", next: "malwareFail" }
+        ]
+      },
+      scanSuccess: {
+        text: "Virus detected and removed! You are safe. You now get an alert about a new app requesting permissions. What’s your move?",
+        choices: [
+          { text: "Grant permissions without checking", next: "permissionsFail" },
+          { text: "Review app permissions carefully", next: "permissionsSafe" }
+        ]
+      },
+      malwareFail: {
+        text: "Malware spread throughout your system! You lose important files. Game over.",
+        choices: [
+          { text: "Restart Story", next: "start" }
+        ]
+      },
+      permissionsFail: {
+        text: "Malicious app steals your data! Always review permissions carefully. Game over.",
+        choices: [
+          { text: "Restart Story", next: "start" }
+        ]
+      },
+      permissionsSafe: {
+        text: "Excellent! You protected your data. You completed the Cyber Crisis successfully!",
+        choices: [
+          { text: "Play Again", next: "start" }
+        ],
+        badge: true
+      }
+    };
+
+    let progressCount = 0;
+    const maxProgress = 4;
+
+    const storyTextEl = document.getElementById("story-text");
+    const choicesEl = document.getElementById("choices");
+    const progressEl = document.getElementById("progress");
+    const badgeEl = document.getElementById("badge");
+
+    function loadStoryNode(nodeKey) {
+      const node = storyNodes[nodeKey];
+      storyTextEl.textContent = node.text;
+      choicesEl.innerHTML = "";
+
+      node.choices.forEach(choice => {
+        const btn = document.createElement("button");
+        btn.textContent = choice.text;
+        btn.classList.add("choice-btn");
+        btn.onclick = () => {
+          if (nodeKey === "start") progressCount = 0;
+          else if (!choice.next.startsWith("start")) progressCount++;
+
+          progressEl.textContent = `Progress: ${progressCount} / ${maxProgress}`;
+
+          if (storyNodes[choice.next].badge) {
+            badgeEl.style.display = "block";
+          } else {
+            badgeEl.style.display = "none";
+          }
+
+          loadStoryNode(choice.next);
+        };
+        choicesEl.appendChild(btn);
+      });
+    }
+
+    loadStoryNode("start");
+  </script>
+</body>
+</html>

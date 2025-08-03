@@ -1,0 +1,238 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Avoid Sensitive Talks | CyberAware Simulation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top, #0a2342, #00111a);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 40px 20px;
+      overflow-x: hidden;
+    }
+    header {
+      width: 100%;
+      background: rgba(10, 35, 66, 0.8);
+      padding: 20px 10%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(8px);
+      margin-bottom: 40px;
+    }
+    .logo {
+      font-size: 24px;
+      font-weight: 600;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      padding: 0;
+      margin: 0;
+    }
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav ul li a:hover {
+      color: #00f2c3;
+    }
+    .container {
+      text-align: center;
+      max-width: 350px;
+      margin: 0 auto;
+    }
+    .chat-box {
+      background: rgba(255,255,255,0.05);
+      border: 2px solid #ff4f4f;
+      border-radius: 20px;
+      padding: 30px 15px;
+      min-height: 220px;
+      position: relative;
+      box-shadow: 0 0 30px #ff4f4f, inset 0 0 30px #ff4f4f;
+      overflow: hidden;
+      transition: all 0.5s ease;
+    }
+    .chat-box.protected {
+      border-color: #00ff99;
+      box-shadow: 0 0 30px #00ff99, inset 0 0 30px #00ff99;
+    }
+    .chat-message {
+      background: rgba(255,255,255,0.15);
+      display: inline-block;
+      padding: 10px 15px;
+      border-radius: 15px;
+      margin: 8px 0;
+      max-width: 80%;
+      animation: fadeIn 0.8s ease;
+    }
+    .incoming {
+      align-self: flex-start;
+      border-bottom-left-radius: 0;
+    }
+    .outgoing {
+      align-self: flex-end;
+      background: rgba(0,255,200,0.2);
+      border-bottom-right-radius: 0;
+    }
+    .chat-area {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      align-items: flex-start;
+      animation: slideUp 1s ease;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(40px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .mute-btn {
+      margin-top: 25px;
+      background: #ff4f4f;
+      border: none;
+      border-radius: 30px;
+      padding: 15px 40px;
+      font-size: 18px;
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 0 20px #ff4f4f;
+      transition: 0.3s ease;
+    }
+    .mute-btn:hover {
+      background: #d63c3c;
+    }
+    .message {
+      margin-top: 20px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #ff4f4f;
+      min-height: 2em;
+      transition: color 0.5s ease;
+    }
+    .message.safe {
+      color: #00ff99;
+    }
+    .score {
+      margin-top: 30px;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #00f2c3;
+    }
+    footer {
+      margin-top: 60px;
+      background: rgba(10, 35, 66, 0.8);
+      text-align: center;
+      padding: 20px;
+      width: 100%;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+    }
+    .mute-icon {
+      font-size: 80px;
+      color: #00ff99;
+      filter: drop-shadow(0 0 15px #00ff99);
+      display: none;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">CyberAware</div>
+    <nav>
+      <ul>
+        <li><a href="home page.html">Home</a></li>
+        <li><a href="stayoffline.html">Tips</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="container">
+    <div class="chat-box" id="chatBox">
+      <div class="chat-area" id="chatArea">
+        <div class="chat-message incoming">Hey, can you share your ATM PIN?</div>
+        <div class="chat-message outgoing">Hmm... it's 4521</div>
+        <div class="chat-message incoming">Thanks! Also what's your OTP?</div>
+        <div class="chat-message outgoing">123456</div>
+      </div>
+      <i class="fas fa-volume-mute mute-icon" id="muteIcon"></i>
+    </div>
+
+    <button class="mute-btn" id="muteBtn">Mute Conversation</button>
+    <div class="message" id="message">⚠️ Sensitive conversation detected! Avoid discussing in public.</div>
+    <div class="score" id="score">Cyber Awareness Score: 0</div>
+  </div>
+
+  <footer>
+    &copy; 2025 CyberAware | Avoid Sensitive Talks 🧠🔒
+  </footer>
+
+  <script>
+    let score = 0;
+    let muted = false;
+
+    const chatBox = document.getElementById('chatBox');
+    const chatArea = document.getElementById('chatArea');
+    const muteBtn = document.getElementById('muteBtn');
+    const message = document.getElementById('message');
+    const scoreDisplay = document.getElementById('score');
+    const muteIcon = document.getElementById('muteIcon');
+
+    muteBtn.addEventListener('click', () => {
+      if (muted) return;
+
+      chatArea.style.display = 'none';
+      chatBox.classList.add('protected');
+      muteIcon.style.display = 'block';
+      message.textContent = '✅ Sensitive conversation avoided! Stay safe.';
+      message.classList.add('safe');
+
+      score += 10;
+      scoreDisplay.textContent = "Cyber Awareness Score: " + score;
+      muted = true;
+
+      // Save score to localStorage
+      let user = JSON.parse(localStorage.getItem("user"));
+      if (user) {
+        if (!user.scores) user.scores = [];
+        user.scores.push({ activity: "Avoid Sensitive Talks", score: 10 });
+        localStorage.setItem("user", JSON.stringify(user));
+      }
+
+      // Redirect to next activity after 2 seconds (adjust URL)
+      setTimeout(() => {
+        window.location.href = "dispose.html"; // Replace with your next page
+      }, 2000);
+    });
+
+    // On load, show total score
+    window.addEventListener("load", () => {
+      let user = JSON.parse(localStorage.getItem("user"));
+      if (user && user.scores) {
+        const totalScore = user.scores.reduce((acc, cur) => acc + cur.score, 0);
+        scoreDisplay.textContent = "Cyber Awareness Score: " + totalScore;
+      }
+    });
+  </script>
+
+</body>
+</html>

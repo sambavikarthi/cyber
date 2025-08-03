@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberAware | Dashboard</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to bottom right, #0a2342, #00b8a9);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    h1 {
+      margin: 20px 0;
+      font-weight: 600;
+    }
+
+    .dashboard {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 30px;
+      width: 90%;
+      max-width: 800px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+
+    .score-circle {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: conic-gradient(#ff9f1c 0% 40%, #2ec4b6 40% 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 20px auto;
+      color: #fff;
+      font-size: 2em;
+      font-weight: bold;
+    }
+
+    .level {
+      font-size: 1.2em;
+      margin-bottom: 20px;
+    }
+
+    .progress-container {
+      margin: 20px 0;
+      text-align: left;
+    }
+
+    .progress-bar {
+      background: #fff3;
+      border-radius: 10px;
+      overflow: hidden;
+      height: 20px;
+    }
+
+    .progress {
+      height: 100%;
+      width: 0%;
+      background: #2ec4b6;
+      border-radius: 10px;
+      transition: width 1.5s ease-in-out;
+    }
+
+    .recommendations {
+      margin-top: 20px;
+      text-align: left;
+    }
+
+    .recommendations ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .recommendations li {
+      background: rgba(255,255,255,0.1);
+      margin: 8px 0;
+      padding: 10px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <h1>CyberAware Dashboard</h1>
+  <div class="dashboard">
+    <div class="score-circle" id="score-circle">0</div>
+    <div class="level" id="level">Calculating...</div>
+
+    <div class="progress-container">
+      <label>Progress:</label>
+      <div class="progress-bar">
+        <div class="progress" id="progress"></div>
+      </div>
+    </div>
+
+    <div class="recommendations">
+      <h3>Recommendations:</h3>
+      <ul id="recommendations-list"></ul>
+    </div>
+  </div>
+
+  <script>
+    // Simulated Cyber Awareness Score
+    let score = 76; 
+
+    // Display score in circle
+    document.getElementById("score-circle").textContent = score;
+
+    // Determine level based on score
+    let level = "Beginner ⚠️";
+    if(score > 70) level = "Expert 🛡";
+    else if(score > 40) level = "Intermediate 🔹";
+
+    document.getElementById("level").textContent = level;
+
+    // Animate progress bar
+    const progressBar = document.getElementById("progress");
+    setTimeout(() => {
+      progressBar.style.width = score + "%";
+    }, 500);
+
+    // Recommendations based on level
+    const recommendations = {
+      "Beginner ⚠️": [
+        "Avoid clicking unknown links",
+        "Use strong passwords",
+        "Enable 2FA on accounts"
+      ],
+      "Intermediate 🔹": [
+        "Update software regularly",
+        "Be cautious on public Wi-Fi",
+        "Review social media privacy settings"
+      ],
+      "Expert 🛡": [
+        "Maintain your safe habits",
+        "Educate others on cyber safety",
+        "Monitor for phishing attempts"
+      ]
+    };
+
+    const recList = document.getElementById("recommendations-list");
+    recommendations[level].forEach(item => {
+      const li = document.createElement("li");
+      li.textContent = item;
+      recList.appendChild(li);
+    });
+  </script>
+</body>
+</html>

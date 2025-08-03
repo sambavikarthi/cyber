@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign Up | CyberAware</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top, #0a2342, #00111a);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      padding: 20px;
+    }
+    .signup-container {
+      background: rgba(10, 35, 66, 0.85);
+      padding: 40px 30px;
+      border-radius: 15px;
+      width: 380px;
+      box-shadow: 0 0 25px #00f2c3;
+      text-align: center;
+    }
+    .signup-container h2 {
+      margin-bottom: 30px;
+      font-weight: 600;
+      color: #00f2c3;
+    }
+    input[type="text"], input[type="email"], input[type="password"] {
+      width: 100%;
+      padding: 12px 5px;
+      margin: 12px 0 20px 0;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    input[type="submit"] {
+      background: #00f2c3;
+      color: #0a2342;
+      font-weight: 600;
+      padding: 12px 0;
+      border: none;
+      border-radius: 30px;
+      width: 100%;
+      cursor: pointer;
+      font-size: 18px;
+      transition: background 0.3s ease;
+    }
+    input[type="submit"]:hover {
+      background: #00d4a0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="signup-container">
+    <h2>Create Your Account</h2>
+    <form id="signupForm">
+      <input type="text" id="name" name="name" placeholder="Full Name" required />
+      <input type="email" id="email" name="email" placeholder="Email" required />
+      <input type="password" id="password" name="password" placeholder="Password" required />
+      <input type="submit" value="Sign Up" />
+    </form>
+  </div>
+
+  <script>
+    const signupForm = document.getElementById('signupForm');
+
+    signupForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const name = signupForm.name.value.trim();
+      const email = signupForm.email.value.trim();
+      const password = signupForm.password.value.trim();
+
+      if (!name || !email || !password) {
+        alert('❗ Please fill in all fields.');
+        return;
+      }
+
+      // Get existing users from localStorage
+      const existingUsers = JSON.parse(localStorage.getItem('users')) || [];
+
+      // Check if user already exists
+      const userExists = existingUsers.some(user => user.email === email);
+
+      if (userExists) {
+        alert('⚠️ This email is already registered. Please login or use another email.');
+      } else {
+        // Add new user
+        const newUser = { name, email, password };
+        existingUsers.push(newUser);
+        localStorage.setItem('users', JSON.stringify(existingUsers));
+
+        // Store logged-in user separately
+        localStorage.setItem('user', JSON.stringify(newUser));
+
+        alert(`✅ Signup successful! Welcome, ${name}.`);
+
+        // Redirect to home or dashboard
+       
+        <li><a href="home page.html">Home</a></li>
+      }
+    });
+  </script>
+
+</body>
+</html>

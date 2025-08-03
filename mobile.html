@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mobile Security | CyberAware</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      /* 🌈 New gradient background */
+      background: linear-gradient(135deg, #1cd8d2, #9347ff);
+      color: white;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+      color: white;
+      padding: 20px 10%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 2px solid rgba(255,255,255,0.2);
+    }
+    .logo {
+      font-weight: 700;
+      font-size: 24px;
+      letter-spacing: 2px;
+      cursor: pointer;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+      margin: 0;
+      padding: 0;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+    nav ul li a:hover {
+      color: #00f2c3;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .intro {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+    .intro h1 {
+      font-size: 2.8rem;
+      margin-bottom: 15px;
+      color: #00f2c3;
+      text-shadow: 0 0 10px rgba(0,242,195,0.5);
+    }
+    .intro p {
+      font-size: 1.15rem;
+      color: #f0f5ff;
+    }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .tip-card {
+      background: rgba(255,255,255,0.08);
+      border-radius: 15px;
+      padding: 25px;
+      transition: transform 0.3s, background 0.3s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    }
+    .tip-card:hover {
+      transform: translateY(-10px);
+      background: rgba(255,255,255,0.15);
+    }
+
+    .tip-card img {
+      width: 70px;
+      margin-bottom: 15px;
+    }
+
+    .tip-card h3 {
+      margin-bottom: 10px;
+      color: #00f2c3;
+    }
+
+    .illustration {
+      margin-top: 50px;
+      text-align: center;
+    }
+    .illustration img {
+      max-width: 100%;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0, 242, 195, 0.3);
+    }
+
+    footer {
+      background: linear-gradient(to right, #2c5364, #203a43, #0f2027);
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 60px;
+      font-size: 0.9rem;
+      border-top: 2px solid rgba(255,255,255,0.2);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">CyberAware</div>
+    <nav>
+      <ul>
+        <li><a href="home page.html">Home</a></li>
+        <li><a href="cyber.html">Learn</a></li>
+        <li><a href="quizzes.html">Quizzes</a></li>
+        <li><a href="stayoffline.html">Tips</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1>Secure Your Mobile Devices</h1>
+      <p>Learn how to protect your smartphone from malware, data theft, and unauthorized access.</p>
+    </section>
+
+    <section class="tips-grid">
+      <div class="tip-card">
+        <img src="https://img.icons8.com/fluency/96/lock-2.png" alt="Lock Phone" />
+        <h3>Use Strong Screen Locks</h3>
+        <p>Set a strong PIN, password, or biometric lock to prevent unauthorized access.</p>
+      </div>
+
+      <div class="tip-card">
+        <img src="https://img.icons8.com/fluency/96/download-from-cloud.png" alt="App Security" />
+        <h3>Install Apps Securely</h3>
+        <p>Download apps only from trusted stores and avoid sideloading unknown APKs.</p>
+      </div>
+
+      <div class="tip-card">
+        <img src="https://img.icons8.com/fluency/96/security-checked.png" alt="Update Device" />
+        <h3>Keep Your Device Updated</h3>
+        <p>Install the latest security updates and patches to fix vulnerabilities.</p>
+      </div>
+
+      <div class="tip-card">
+        <img src="https://img.icons8.com/fluency/96/wifi.png" alt="Avoid Public Wi-Fi" />
+        <h3>Avoid Unsafe Networks</h3>
+        <p>Use VPNs on public Wi-Fi and disable auto-connect to unknown networks.</p>
+      </div>
+
+      <div class="tip-card">
+        <img src="https://img.icons8.com/fluency/96/data-protection.png" alt="Backup" />
+        <h3>Backup Your Data</h3>
+        <p>Regularly backup your photos, documents, and app data to secure cloud storage.</p>
+      </div>
+    </section>
+
+    <section class="illustration">
+      <img 
+        src="https://images.unsplash.com/photo-1584433144859-1fc3ab64a2f4?auto=format&fit=crop&w=1200&q=80" 
+        alt="Mobile Security Illustration">
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2025 CyberAware | Learn Smart, Stay Safe 🧠💻
+  </footer>
+</body>
+</html>

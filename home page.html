@@ -1,0 +1,218 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CyberAware | Smart Cyber Learning</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    /* Your existing CSS unchanged... */
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: #fdfcff;
+      color: #222;
+    }
+
+    header {
+      background-color: #1e2b4a;
+      padding: 20px 10%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    nav ul li a:hover {
+      color: #ffd369;
+    }
+
+    .hero {
+      background: url('https://img.freepik.com/free-vector/cyber-security-concept_23-2148532223.jpg') no-repeat center;
+      background-size: cover;
+      height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      padding: 0 20px;
+    }
+
+    .hero h1 {
+      font-size: 3.2rem;
+      background-color: rgba(0,0,0,0.5);
+      padding: 10px 20px;
+      border-radius: 8px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-top: 1rem;
+      background-color: rgba(0,0,0,0.4);
+      padding: 10px;
+      border-radius: 5px;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 28px;
+      background-color: #0077ff;
+      color: white;
+      text-decoration: none;
+      border-radius: 30px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #004f99;
+    }
+
+    .features-section {
+      padding: 60px 10%;
+      text-align: center;
+      background: linear-gradient(to right, #00c9ff, #92fe9d);
+    }
+
+    .features-section h2 {
+      font-size: 2rem;
+      margin-bottom: 30px;
+      color: #1e2b4a;
+    }
+
+    .features {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+
+    /* Wrap entire feature in anchor to make box clickable */
+    .feature {
+      background-color: #ffffff;
+      padding: 30px;
+      border-radius: 15px;
+      width: 280px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+      transition: transform 0.3s ease;
+      cursor: pointer;
+      text-decoration: none;
+      color: #0077ff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 300px;
+      justify-content: center;
+    }
+
+    .feature:hover {
+      transform: translateY(-10px);
+      color: #004f99;
+      box-shadow: 0 8px 20px rgba(0, 119, 255, 0.4);
+    }
+
+    .feature img {
+      width: 60px;
+      margin-bottom: 15px;
+      pointer-events: none;
+    }
+
+    .feature h3 {
+      margin-bottom: 10px;
+    }
+
+    .feature p {
+      font-weight: 500;
+      color: #333;
+      pointer-events: none;
+    }
+
+    footer {
+      background-color: #1e2b4a;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      margin-top: 0px;
+    }
+  </style> 
+</head>
+<body>
+
+  <header>
+    <div class="logo">CyberAware</div>
+    <nav>
+      <ul>
+        <li><a href="home page.html">Home</a></li>
+        <li><a href="cyber.html">Learn</a></li>
+        <li><a href="stayoffline.html">Tips</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="chatbot.html">chatbot AI</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>Welcome to CyberAware</h1>
+      <p>Empower Yourself with Smart Cyber Skills — Learn, Play, Protect</p>
+      <a href="cybershield.html" class="btn">Get Started</a>
+    </div>
+  </section>
+
+  <section class="features-section">
+    <h2>Why Choose Us?</h2>
+    <div class="features">
+      <a href="cybershield.html" class="feature" aria-label="Go to Cyber Shield section">
+        <img src="https://img.icons8.com/fluency/96/shield.png" alt="Secure" />
+        <h3>Cyber Shield</h3>
+        <p>Stay protected by learning to identify threats like phishing and scams.</p>
+      </a>
+      <a href="gamified.html" class="feature" aria-label="Go to Gamified Learning section">
+        <img src="https://img.icons8.com/fluency/96/brain.png" alt="Gamified" />
+        <h3>Gamified Learning</h3>
+        <p>Interactive quizzes and challenges to make learning cyber safety fun.</p>
+      </a>
+      <a href="progress.html" class="feature" aria-label="Go to Progress Tracker section">
+        <img src="https://img.icons8.com/fluency/96/bar-chart.png" alt="Tracking" />
+        <h3>Progress Tracker</h3>
+        <p>Measure your awareness level and earn badges as you grow smarter.</p>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2025 CyberAware | Built for a Smarter and Safer Digital World 💻🔐
+  </footer>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('signedup') === 'true') {
+      alert("Signup successful! Welcome aboard.");
+    }
+  </script>
+
+</body>
+</html>

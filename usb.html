@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Found USB Drive Risks | CyberAware</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: #f0f4f8;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #2b3a67;
+      color: white;
+      padding: 20px 10%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .logo {
+      font-weight: 700;
+      font-size: 24px;
+      letter-spacing: 2px;
+      cursor: pointer;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+      margin: 0;
+      padding: 0;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+    nav ul li a:hover {
+      color: #ff9800;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .intro {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+    .intro h1 {
+      font-size: 2.8rem;
+      margin-bottom: 10px;
+      color: #2b3a67;
+    }
+    .intro p {
+      font-size: 1.15rem;
+      color: #555;
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 35px;
+    }
+
+    .step {
+      background: white;
+      border-radius: 12px;
+      padding: 30px 25px;
+      box-shadow: 0 8px 20px rgba(43, 58, 103, 0.1);
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      transition: transform 0.3s ease;
+      cursor: default;
+    }
+    .step:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 25px rgba(255, 152, 0, 0.3);
+    }
+
+    .icon-circle {
+      background: #ff9800;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 15px rgba(255, 152, 0, 0.4);
+    }
+    .icon-circle svg {
+      fill: white;
+      width: 30px;
+      height: 30px;
+    }
+
+    .step-content {
+      flex: 1;
+    }
+    .step-content h3 {
+      margin-top: 0;
+      color: #2b3a67;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .step-content p {
+      margin: 0;
+      color: #444;
+      font-size: 1rem;
+    }
+
+    .illustration {
+      margin-top: 50px;
+      text-align: center;
+    }
+    .illustration img {
+      max-width: 100%;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(43, 58, 103, 0.15);
+    }
+
+    footer {
+      background: #2b3a67;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 70px;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      .step {
+        flex-direction: column;
+        text-align: center;
+      }
+      .icon-circle {
+        margin-bottom: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">CyberAware</div>
+    <nav>
+      <ul>
+        <li><a href="home page.html">Home</a></li>
+        <li><a href="usb.html">Learn</a></li>
+        <li><a href="quizzes.html">Quizzes</a></li>
+        <li><a href="stayoffline.html">Tips</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1>Beware of Unknown USB Drives</h1>
+      <p>Understand the dangers of plugging in found USB drives and how to protect your devices.</p>
+    </section>
+
+    <section class="steps">
+      <div class="step">
+        <div class="icon-circle" aria-hidden="true">
+          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 6C18.745 6 8 16.745 8 30c0 12.15 9.52 22.106 21.684 23.89l-3.6-7.285a10 10 0 1 1 8.132-0.003l-3.604 7.288C46.478 52.108 56 42.15 56 30 56 16.745 45.255 6 32 6z"/>
+          </svg>
+        </div>
+        <div class="step-content">
+          <h3>1. Why Unknown USBs Are Dangerous</h3>
+          <p>USB drives can carry malware, ransomware, or viruses that activate as soon as they're connected to your device.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="icon-circle" aria-hidden="true">
+          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <path d="M26 26h12v12H26z"/>
+          </svg>
+        </div>
+        <div class="step-content">
+          <h3>2. Malware Can Spread Fast</h3>
+          <p>Infected USBs can spread malicious software quickly across networks, compromising multiple devices.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="icon-circle" aria-hidden="true">
+          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 14a14 14 0 1 0 0 28 14 14 0 0 0 0-28zm0 24a10 10 0 1 1 0-20 10 10 0 0 1 0 20z"/>
+          </svg>
+        </div>
+        <div class="step-content">
+          <h3>3. Use Antivirus & Scan</h3>
+          <p>Always scan USB drives with trusted antivirus software before opening any files.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="icon-circle" aria-hidden="true">
+          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <path d="M52 18H12a2 2 0 0 0-2 2v24a2 2 0 0 0 2 2h40a2 2 0 0 0 2-2V20a2 2 0 0 0-2-2zm-20 24a6 6 0 1 1 0-12 6 6 0 0 1 0 12z"/>
+          </svg>
+        </div>
+        <div class="step-content">
+          <h3>4. Don't Plug In Unknown USBs</h3>
+          <p>If you find a USB drive, do not plug it into your computer. Report it to your IT or security team.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="icon-circle" aria-hidden="true">
+          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 44h24v4H20zM26 34h12v4H26zM32 24h0v4h0z"/>
+          </svg>
+        </div>
+        <div class="step-content">
+          <h3>5. Backup Important Data</h3>
+          <p>Keep backups of important files to prevent data loss from USB-borne malware or ransomware attacks.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="illustration">
+      <img
+        src="https://images.unsplash.com/photo-1596495577886-d920f1a14033?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80"
+        alt="Person holding USB drive with cybersecurity concept"
+      />
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2025 CyberAware | Learn Smart, Stay Safe 🧠💻
+  </footer>
+</body>
+</html>

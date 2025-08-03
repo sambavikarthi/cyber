@@ -1,0 +1,209 @@
+<!DOCTYPE html>   
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lock Your Devices | CyberAware Simulation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top, #0a2342, #00111a);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    header {
+      width: 100%;
+      background: rgba(10, 35, 66, 0.8);
+      padding: 20px 10%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(8px);
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      padding: 0;
+      margin: 0;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    nav ul li a:hover {
+      color: #00f2c3;
+    }
+
+    /* Simulation Area */
+    .simulation {
+      text-align: center;
+      margin-top: 60px;
+      position: relative;
+    }
+
+    .holo-box {
+      width: 250px;
+      height: 250px;
+      background: rgba(255,255,255,0.05);
+      border: 2px solid #00c9ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0 auto;
+      border-radius: 20px;
+      box-shadow: 0 0 25px #00c9ff, inset 0 0 25px #00c9ff;
+      transition: 0.5s;
+      position: relative;
+    }
+
+    .holo-box.danger {
+      border-color: #ff4f4f;
+      box-shadow: 0 0 30px #ff4f4f, inset 0 0 30px #ff4f4f;
+    }
+
+    .holo-box.safe {
+      border-color: #00ff99;
+      box-shadow: 0 0 30px #00ff99, inset 0 0 30px #00ff99;
+    }
+
+    #deviceIcon {
+      font-size: 120px;
+      color: #00c9ff;
+      filter: drop-shadow(0 0 15px rgba(0,255,200,0.6));
+    }
+
+    .message {
+      margin-top: 20px;
+      font-size: 1.2rem;
+    }
+
+    .lock-icon {
+      width: 70px;
+      height: 70px;
+      background: #00f2c3;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #0a2342;
+      font-size: 30px;
+      font-weight: bold;
+      position: absolute;
+      bottom: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      cursor: grab;
+      box-shadow: 0 0 20px #00f2c3;
+    }
+
+    .score {
+      margin-top: 180px;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #00f2c3;
+    }
+
+    footer {
+      margin-top: auto;
+      background: rgba(10, 35, 66, 0.8);
+      text-align: center;
+      padding: 20px;
+      width: 100%;
+      position: absolute;
+      bottom: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">CyberAware</div>
+    <nav>
+      <ul>
+        <li><a href="home page.html">Home</a></li>
+        <li><a href="stayoffline.html">Tips</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="simulation">
+    <div class="holo-box danger" id="holoBox">
+      <i class="fas fa-shield-alt" id="deviceIcon"></i>
+      <div class="lock-icon" draggable="true" id="lockIcon">
+        <i class="fas fa-lock"></i>
+      </div>
+    </div>
+    <div class="message" id="message">⚠️ Device Vulnerable! Drag the lock to secure it.</div>
+    <div class="score" id="score">Cyber Awareness Score: 0</div>
+  </div>
+
+  <footer>
+    &copy; 2025 CyberAware | Futuristic Threat Simulation 🧠🔒
+  </footer>
+
+  <script>
+    let score = 0;
+    let locked = false;  // To prevent multiple scoring
+
+    const holoBox = document.getElementById('holoBox');
+    const lockIcon = document.getElementById('lockIcon');
+    const message = document.getElementById('message');
+    const scoreDisplay = document.getElementById('score');
+
+    // Drag & Drop Lock Simulation
+    lockIcon.addEventListener('dragstart', (e) => {
+      e.dataTransfer.setData('text/plain', 'lock');
+    });
+
+    holoBox.addEventListener('dragover', (e) => {
+      e.preventDefault();
+    });
+
+    holoBox.addEventListener('drop', (e) => {
+      e.preventDefault();
+      if (locked) return; // If already locked, do nothing
+      
+      holoBox.classList.remove('danger');
+      holoBox.classList.add('safe');
+      message.textContent = '✅ Device Secured! Great job.';
+      score += 10;
+      scoreDisplay.textContent = "Cyber Awareness Score: " + score;
+
+      locked = true;
+
+      // ✅ Update score in localStorage
+      let user = JSON.parse(localStorage.getItem("user"));
+      if (user) {
+        user.scores.push({ activity: "Lock Device", score: 10 });
+        localStorage.setItem("user", JSON.stringify(user));
+      }
+
+      // ✅ Move to next activity after 2 seconds
+      setTimeout(() => {
+        window.location.href = "protect.html"; 
+      }, 2000);
+    });
+  </script>
+
+</body>
+</html>

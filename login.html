@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login | CyberAware</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top, #0a2342, #00111a);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      padding: 20px;
+    }
+    .login-container {
+      background: rgba(10, 35, 66, 0.85);
+      padding: 40px 30px;
+      border-radius: 15px;
+      width: 350px;
+      box-shadow: 0 0 25px #00f2c3;
+      text-align: center;
+    }
+    .login-container h2 {
+      margin-bottom: 30px;
+      font-weight: 600;
+      color: #00f2c3;
+    }
+    input[type="email"], input[type="password"] {
+      width: 100%;
+      padding: 12px 5px;
+      margin: 12px 0 20px 0;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    input[type="submit"] {
+      background: #00f2c3;
+      color: #0a2342;
+      font-weight: 600;
+      padding: 12px 0;
+      border: none;
+      border-radius: 30px;
+      width: 100%;
+      cursor: pointer;
+      font-size: 18px;
+      transition: background 0.3s ease;
+    }
+    input[type="submit"]:hover {
+      background: #00d4a0;
+    }
+    .signup-link {
+      margin-top: 20px;
+      font-size: 14px;
+      color: #a0eedd;
+    }
+    .signup-link a {
+      color: #00f2c3;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .signup-link a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-container">
+    <h2>Login to CyberAware</h2>
+    <form id="loginForm">
+      <input type="email" id="email" name="email" placeholder="Email" required />
+      <input type="password" id="password" name="password" placeholder="Password" required />
+      <input type="submit" value="Sign In" />
+    </form>
+    <div class="signup-link">
+      Create your CyberAware account? <a href="signup.html">Sign Up</a>
+    </div>
+  </div>
+
+  <script>
+    const loginForm = document.getElementById('loginForm');
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = loginForm.email.value.trim();
+      const password = loginForm.password.value.trim();
+
+      if (!email || !password) {
+        alert('Please enter both email and password.');
+        return;
+      }
+
+      try {
+        const response = await fetch('http://localhost:3000/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password }),
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+          alert("Login successful!");
+
+          localStorage.setItem("user", JSON.stringify({ email }));
+
+          // Redirect to your first module or homepage
+          window.location.href = 'home-page.html';
+        } else {
+          alert(data.message || 'Invalid login. Try again.');
+        }
+      } catch (error) {
+        alert('Server error. Please try again later.');
+      }
+    });
+  </script>
+
+</body>
+</html>

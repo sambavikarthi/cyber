@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Public Wi-Fi Safety | CyberAware</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: #e9f1f7;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #2b3a67;
+      color: white;
+      padding: 20px 10%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .logo {
+      font-weight: 700;
+      font-size: 24px;
+      letter-spacing: 2px;
+      cursor: pointer;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+      margin: 0;
+      padding: 0;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+    nav ul li a:hover {
+      color: #ff9800;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .intro {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+    .intro h1 {
+      font-size: 2.8rem;
+      margin-bottom: 10px;
+      color: #2b3a67;
+    }
+    .intro p {
+      font-size: 1.15rem;
+      color: #555;
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 35px;
+    }
+
+    .step {
+      background: white;
+      border-radius: 12px;
+      padding: 30px 25px;
+      box-shadow: 0 8px 20px rgba(43, 58, 103, 0.1);
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      transition: transform 0.3s ease;
+      cursor: default;
+    }
+    .step:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 25px rgba(255, 152, 0, 0.3);
+    }
+
+    .icon-circle {
+      background: #ff9800;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 15px rgba(255, 152, 0, 0.4);
+    }
+    .icon-circle svg {
+      fill: white;
+      width: 30px;
+      height: 30px;
+    }
+
+    .step-content {
+      flex: 1;
+    }
+    .step-content h3 {
+      margin-top: 0;
+      color: #2b3a67;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .step-content p {
+      margin: 0;
+      color: #444;
+      font-size: 1rem;
+    }
+
+    .illustration {
+      margin-top: 50px;
+      text-align: center;
+    }
+    .illustration img {
+      max-width: 100%;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(43, 58, 103, 0.15);
+    }
+
+    footer {
+      background: #2b3a67;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 70px;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      .step {
+        flex-direction: column;
+        text-align: center;
+      }
+      .icon-circle {
+        margin-bottom: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">CyberAware</div>
+    <nav>
+      <ul>
+        <li><a href="home page.html">Home</a></li>
+        <li><a href="cyber.html">Learn</a></li>
+        <li><a href="quizzes.html">Quizzes</a></li>
+        <li><a href="stayoffline.html">Tips</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1>Stay Safe on Public Wi-Fi</h1>
+      <p>Understand the risks of public Wi-Fi and learn how to protect your personal data effectively.</p>
+    </section>
+
+    <section class="steps">
+      <div class="step">
+        <div class="icon-circle" aria-hidden="true">
+          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 4C18.745 4 8 14.745 8 28c0 7.676 4.115 14.419 10.29 18.3l1.642-6.12a8.858 8.858 0 0 1-3.692-7.624c0-4.963 4.036-9 9-9 4.963 0 9 4.037 9 9 0 2.781-1.324 5.248-3.393 6.782l1.726 6.435C51.112 41.263 56 34.01 56 26c0-13.255-10.745-24-24-24z"/>
+          </svg>
+        </div>
+        <div class="step-content">
+          <h3>1. What is Public Wi-Fi Risk?</h3>
+          <p>Public Wi-Fi networks are often unencrypted and open, which means hackers can intercept your data and steal sensitive information.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="icon-circle" aria-hidden="true">
+          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <path d="M52 14H12a2 2 0 0 0-2 2v28a2 2 0 0 0 2 2h40a2 2 0 0 0 2-2V16a2 2 0 0 0-2-2zm-20 30a6 6 0 1 1 0-12 6 6 0 0 1 0 12z"/>
+          </svg>
+        </div>
+        <div class="step-content">
+          <h3>2. Beware of Fake Hotspots</h3>
+          <p>Cybercriminals can create fake Wi-Fi hotspots with names similar to legitimate networks to trick users into connecting and steal data.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="icon-circle" aria-hidden="true">
+          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 14a14 14 0 1 0 0 28 14 14 0 0 0 0-28zm0 24a10 10 0 1 1 0-20 10 10 0 0 1 0 20z"/>
+          </svg>
+        </div>
+        <div class="step-content">
+          <h3>3. Use VPN for Encryption</h3>
+          <p>A VPN encrypts your internet traffic, preventing hackers on the same network from intercepting your data.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="icon-circle" aria-hidden="true">
+          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 48h40v4H12zM20 38h24v4H20zM28 28h8v4h-8z"/>
+          </svg>
+        </div>
+        <div class="step-content">
+          <h3>4. Avoid Sensitive Transactions</h3>
+          <p>Refrain from logging into banking, shopping, or other sensitive accounts when connected to public Wi-Fi.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="icon-circle" aria-hidden="true">
+          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 6C18.745 6 8 16.745 8 30c0 12.15 9.52 22.106 21.684 23.89l-3.6-7.285a10 10 0 1 1 8.132-0.003l-3.604 7.288C46.478 52.108 56 42.15 56 30 56 16.745 45.255 6 32 6z"/>
+          </svg>
+        </div>
+        <div class="step-content">
+          <h3>5. Turn Off Auto-Connect</h3>
+          <p>Disable your device's auto-connect feature for open Wi-Fi networks to avoid unintentionally connecting to unsafe hotspots.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="illustration">
+      <img
+        src="https://images.unsplash.com/photo-1591696205602-5417ccf6c813?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80"
+        alt="Person using laptop in public Wi-Fi with cybersecurity"
+      />
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2025 CyberAware | Learn Smart, Stay Safe 🧠💻
+  </footer>
+</body>
+</html>

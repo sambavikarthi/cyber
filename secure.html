@@ -1,0 +1,257 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secure Your Space | CyberAware Simulation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top, #0a2342, #00111a);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 40px 20px;
+      overflow-x: hidden;
+    }
+
+    header {
+      width: 100%;
+      background: rgba(10, 35, 66, 0.8);
+      padding: 20px 10%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(8px);
+      margin-bottom: 40px;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      padding: 0;
+      margin: 0;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    nav ul li a:hover {
+      color: #00f2c3;
+    }
+
+    .container {
+      text-align: center;
+      max-width: 350px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .workspace {
+      position: relative;
+      width: 280px;
+      height: 200px;
+      background: rgba(255,255,255,0.05);
+      border: 2px solid #ff4f4f;
+      border-radius: 20px;
+      box-shadow: 0 0 30px #ff4f4f, inset 0 0 30px #ff4f4f;
+      overflow: hidden;
+      margin-bottom: 30px;
+      transition: all 0.5s ease;
+    }
+
+    .workspace.safe {
+      border-color: #00ff99;
+      box-shadow: 0 0 30px #00ff99, inset 0 0 30px #00ff99;
+    }
+
+    .desk-icon {
+      font-size: 80px;
+      margin-top: 40px;
+      color: #00c9ff;
+    }
+
+    .alert-icon {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 30px;
+      color: #ff4f4f;
+      animation: blink 1s infinite;
+    }
+
+    .workspace.safe .alert-icon {
+      color: #00ff99;
+      animation: none;
+    }
+
+    @keyframes blink {
+      0% { opacity: 1; }
+      50% { opacity: 0.2; }
+      100% { opacity: 1; }
+    }
+
+    .intruder {
+      position: absolute;
+      bottom: 10px;
+      left: -60px;
+      font-size: 50px;
+      transition: left 2s linear;
+    }
+
+    .intruder.move {
+      left: 50px;
+    }
+
+    .door {
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,255,150,0.3);
+      border-left: 3px solid #00ff99;
+      transition: left 0.8s ease;
+    }
+
+    .door.locked {
+      left: 0;
+    }
+
+    .lock-btn {
+      margin-top: 10px;
+      background: #00f2c3;
+      border: none;
+      border-radius: 30px;
+      padding: 15px 40px;
+      font-size: 18px;
+      font-weight: 600;
+      color: #0a2342;
+      cursor: pointer;
+      box-shadow: 0 0 20px #00f2c3;
+      transition: 0.3s ease;
+    }
+
+    .lock-btn:hover {
+      background: #00d4a0;
+    }
+
+    .message {
+      margin-top: 20px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #ff4f4f;
+      min-height: 2em;
+      transition: color 0.5s ease;
+    }
+
+    .message.safe {
+      color: #00ff99;
+    }
+
+    .score {
+      margin-top: 20px;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #00f2c3;
+    }
+
+    footer {
+      margin-top: 60px;
+      background: rgba(10, 35, 66, 0.8);
+      text-align: center;
+      padding: 20px;
+      width: 100%;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">CyberAware</div>
+    <nav>
+      <ul>
+        <li><a href="home page.html">Home</a></li>
+        <li><a href="stayoffline.html">Tips</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="container">
+    <div class="workspace" id="workspace">
+      <i class="fas fa-exclamation-triangle alert-icon" id="alertIcon"></i>
+      <i class="fas fa-desktop desk-icon"></i>
+      <div class="intruder" id="intruder">🚶‍♂️</div>
+      <div class="door" id="door"></div>
+    </div>
+    <button class="lock-btn" id="lockBtn">Secure Room</button>
+    <div class="message" id="message">⚠️ Workspace unsecured! Intruder approaching...</div>
+    <div class="score" id="score">Cyber Awareness Score: 0</div>
+  </div>
+
+  <footer>
+    &copy; 2025 CyberAware | Secure Your Space 🧠🔒
+  </footer>
+
+  <script>
+  // Load persistent score
+  let score = Number(localStorage.getItem('cyberScore')) || 0;
+  let secured = false;
+
+  const workspace = document.getElementById('workspace');
+  const lockBtn = document.getElementById('lockBtn');
+  const message = document.getElementById('message');
+  const scoreDisplay = document.getElementById('score');
+  const intruder = document.getElementById('intruder');
+  const door = document.getElementById('door');
+
+  // Move intruder automatically
+  setTimeout(() => intruder.classList.add('move'), 500);
+
+  // Show current score on load
+  scoreDisplay.textContent = "Cyber Awareness Score: " + score;
+
+  lockBtn.addEventListener('click', () => {
+    if (secured) return;
+
+    workspace.classList.add('safe');
+    door.classList.add('locked');
+    intruder.style.display = 'none';
+    message.textContent = '✅ Workspace secured! Unauthorized access blocked.';
+    message.classList.add('safe');
+
+    score += 10; // increment score once
+    localStorage.setItem('cyberScore', score);
+    scoreDisplay.textContent = "Cyber Awareness Score: " + score;
+
+    secured = true;
+    lockBtn.disabled = true; // disable button after securing
+
+    // Redirect to next activity after 2 seconds
+    setTimeout(() => {
+      window.location.href = "score.html";  // Replace with your next page URL
+    }, 2000);
+  });
+</script>
+
+
+</body>
+</html>

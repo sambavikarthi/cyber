@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CyberAware | Progress Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Roboto&display=swap" rel="stylesheet" />
+<style>
+  body {
+    margin: 0; background: #0a0f1e; color: #00ffcc; font-family: 'Roboto', sans-serif;
+    display: flex; flex-direction: column; min-height: 100vh; padding: 20px 8%;
+  }
+  header {
+    font-family: 'Orbitron', sans-serif; font-weight: 600; font-size: 2.4rem; text-align: center;
+    margin-bottom: 30px; text-shadow: 0 0 10px #00ffccaa;
+    user-select: none;
+  }
+  main {
+    flex-grow: 1; max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px;
+  }
+
+  /* Stats cards */
+  .stats-cards {
+    display: flex; justify-content: space-around; gap: 25px; flex-wrap: wrap;
+  }
+  .stat-card {
+    background: #02111b;
+    border-radius: 15px;
+    box-shadow: 0 0 15px #00ffcc77;
+    padding: 25px 35px;
+    flex: 1 1 250px;
+    text-align: center;
+    user-select: none;
+    transition: box-shadow 0.3s ease;
+  }
+  .stat-card:hover {
+    box-shadow: 0 0 30px #00ffccee;
+  }
+  .stat-title {
+    font-size: 1.3rem; margin-bottom: 10px; color: #00ffccaa;
+  }
+  .stat-value {
+    font-size: 2.6rem; font-weight: 700; color: #00ffcc;
+    text-shadow: 0 0 10px #00ffccbb;
+  }
+  .stat-icon {
+    font-size: 2.5rem; margin-bottom: 15px; color: #00ffcc;
+  }
+
+  /* Progress bars section */
+  .skills-section {
+    display: flex; gap: 30px; justify-content: center; flex-wrap: wrap;
+  }
+  .skill-bar {
+    background: #02111b;
+    border-radius: 15px;
+    box-shadow: 0 0 15px #00ffcc55 inset;
+    width: 160px;
+    padding: 15px;
+    user-select: none;
+    text-align: center;
+  }
+  .skill-name {
+    margin-bottom: 12px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: #00ffccee;
+  }
+  .bar-outer {
+    width: 100%;
+    height: 20px;
+    background: #001824;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: inset 0 0 8px #00ffcc55;
+  }
+  .bar-inner {
+    height: 100%;
+    background: linear-gradient(90deg, #00ffcc, #007f66);
+    border-radius: 12px 0 0 12px;
+    width: 0;
+    transition: width 1.3s ease-in-out;
+    box-shadow: 0 0 10px #00ffccaa;
+  }
+  .bar-percent {
+    margin-top: 8px;
+    font-size: 0.95rem;
+    color: #00ffcccc;
+  }
+
+  /* Circular rating charts */
+  .circular-charts {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+  .circular-chart {
+    position: relative;
+    width: 130px;
+    height: 130px;
+  }
+  svg {
+    transform: rotate(-90deg);
+  }
+  .circle-bg {
+    fill: none;
+    stroke: #002a33;
+    stroke-width: 12;
+  }
+  .circle-progress {
+    fill: none;
+    stroke: #00ffcc;
+    stroke-width: 12;
+    stroke-linecap: round;
+    stroke-dasharray: 377; /* 2 * pi * r (r=60) */
+    stroke-dashoffset: 377;
+    transition: stroke-dashoffset 1.2s ease-out;
+  }
+  .circle-text {
+    font-family: 'Orbitron', sans-serif;
+    fill: #00ffcccc;
+    font-weight: 600;
+    font-size: 1.6rem;
+    text-anchor: middle;
+    dominant-baseline: middle;
+  }
+  .circle-label {
+    font-family: 'Roboto', sans-serif;
+    fill: #00ffcc88;
+    font-size: 1rem;
+    text-anchor: middle;
+    dominant-baseline: middle;
+  }
+  .circle-container {
+    text-align: center;
+  }
+
+  footer {
+    text-align: center;
+    margin-top: auto;
+    padding: 20px 0 15px 0;
+    font-size: 0.9rem;
+    color: #00ffcc88;
+    user-select: none;
+    letter-spacing: 1.5px;
+  }
+
+  @media (max-width: 700px) {
+    main {
+      gap: 30px;
+    }
+    .stats-cards, .skills-section, .circular-charts {
+      flex-direction: column;
+      align-items: center;
+      gap: 25px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>CyberAware | Progress Dashboard</header>
+
+<main>
+
+  <!-- Top Stats Cards -->
+  <section class="stats-cards" aria-label="User quiz statistics and badges">
+    <div class="stat-card" tabindex="0">
+      <div class="stat-icon" aria-hidden="true">📚</div>
+      <div class="stat-title">Quizzes Completed</div>
+      <div class="stat-value" id="quizzesCompleted">0</div>
+    </div>
+    <div class="stat-card" tabindex="0">
+      <div class="stat-icon" aria-hidden="true">✅</div>
+      <div class="stat-title">Correct Answers</div>
+      <div class="stat-value" id="correctAnswers">0</div>
+    </div>
+    <div class="stat-card" tabindex="0">
+      <div class="stat-icon" aria-hidden="true">🏅</div>
+      <div class="stat-title">Badges Earned</div>
+      <div class="stat-value" id="badgesEarned">0</div>
+    </div>
+  </section>
+
+  <!-- Vertical Progress Bars for Skills -->
+  <section class="skills-section" aria-label="Skill level progress bars">
+    <div class="skill-bar" tabindex="0">
+      <div class="skill-name">Phishing Awareness</div>
+      <div class="bar-outer">
+        <div class="bar-inner" id="phishingBar"></div>
+      </div>
+      <div class="bar-percent" id="phishingPercent">0%</div>
+    </div>
+    <div class="skill-bar" tabindex="0">
+      <div class="skill-name">Malware Protection</div>
+      <div class="bar-outer">
+        <div class="bar-inner" id="malwareBar"></div>
+      </div>
+      <div class="bar-percent" id="malwarePercent">0%</div>
+    </div>
+    <div class="skill-bar" tabindex="0">
+      <div class="skill-name">Password Security</div>
+      <div class="bar-outer">
+        <div class="bar-inner" id="passwordBar"></div>
+      </div>
+      <div class="bar-percent" id="passwordPercent">0%</div>
+    </div>
+  </section>
+
+  <!-- Circular Skill Ratings -->
+  <section class="circular-charts" aria-label="Circular skill rating charts">
+    <div class="circle-container" tabindex="0">
+      <svg width="130" height="130" viewBox="0 0 130 130">
+        <circle class="circle-bg" cx="65" cy="65" r="60" />
+        <circle class="circle-progress" id="circlePhishing" cx="65" cy="65" r="60" />
+        <text class="circle-text" x="65" y="65" id="circlePhishingText">0%</text>
+        <text class="circle-label" x="65" y="90">Phishing</text>
+      </svg>
+    </div>
+    <div class="circle-container" tabindex="0">
+      <svg width="130" height="130" viewBox="0 0 130 130">
+        <circle class="circle-bg" cx="65" cy="65" r="60" />
+        <circle class="circle-progress" id="circleMalware" cx="65" cy="65" r="60" />
+        <text class="circle-text" x="65" y="65" id="circleMalwareText">0%</text>
+        <text class="circle-label" x="65" y="90">Malware</text>
+      </svg>
+    </div>
+    <div class="circle-container" tabindex="0">
+      <svg width="130" height="130" viewBox="0 0 130 130">
+        <circle class="circle-bg" cx="65" cy="65" r="60" />
+        <circle class="circle-progress" id="circlePassword" cx="65" cy="65" r="60" />
+        <text class="circle-text" x="65" y="65" id="circlePasswordText">0%</text>
+        <text class="circle-label" x="65" y="90">Passwords</text>
+      </svg>
+    </div>
+  </section>
+
+</main>
+
+<footer>&copy; 2025 CyberAware | Progress Dashboard 🔐</footer>
+
+<script>
+  // User data simulation
+  const userData = {
+    quizzesCompleted: 20,
+    correctAnswers: 17,
+    badgesEarned: 5,
+    skills: {
+      phishing: 80,
+      malware: 65,
+      password: 90
+    }
+  };
+
+  // Stats update
+  document.getElementById('quizzesCompleted').textContent = userData.quizzesCompleted;
+  document.getElementById('correctAnswers').textContent = userData.correctAnswers;
+  document.getElementById('badgesEarned').textContent = userData.badgesEarned;
+
+  // Skills bars
+  const phishingBar = document.getElementById('phishingBar');
+  const malwareBar = document.getElementById('malwareBar');
+  const passwordBar = document.getElementById('passwordBar');
+
+  const phishingPercent = document.getElementById('phishingPercent');
+  const malwarePercent = document.getElementById('malwarePercent');
+  const passwordPercent = document.getElementById('passwordPercent');
+
+  // Set widths and text
+  phishingBar.style.width = userData.skills.phishing + '%';
+  phishingPercent.textContent = userData.skills.phishing + '%';
+
+  malwareBar.style.width = userData.skills.malware + '%';
+  malwarePercent.textContent = userData.skills.malware + '%';
+
+  passwordBar.style.width = userData.skills.password + '%';
+  passwordPercent.textContent = userData.skills.password + '%';
+
+  // Circular charts
+  function setCircleProgress(circleId, textId, percent) {
+    const radius = 60;
+    const circumference = 2 * Math.PI * radius;
+    const offset = circumference - (percent / 100) * circumference;
+    const circle = document.getElementById(circleId);
+    const text = document.getElementById(textId);
+    circle.style.strokeDasharray = circumference;
+    circle.style.strokeDashoffset = offset;
+    text.textContent = percent + '%';
+  }
+
+  setCircleProgress('circlePhishing', 'circlePhishingText', userData.skills.phishing);
+  setCircleProgress('circleMalware', 'circleMalwareText', userData.skills.malware);
+  setCircleProgress('circlePassword', 'circlePasswordText', userData.skills.password);
+</script>
+
+</body>
+</html>

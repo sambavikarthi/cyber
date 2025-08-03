@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cyber Awareness Scoreboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top, #0a2342, #00111a);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+      padding: 20px;
+    }
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      color: #00f2c3;
+    }
+    .score {
+      font-size: 3rem;
+      font-weight: 700;
+      color: #00ff99;
+      margin-bottom: 40px;
+      text-shadow: 0 0 15px #00ff99;
+    }
+    button {
+      background: #00f2c3;
+      border: none;
+      border-radius: 30px;
+      padding: 15px 40px;
+      font-size: 20px;
+      font-weight: 600;
+      color: #0a2342;
+      cursor: pointer;
+      box-shadow: 0 0 20px #00f2c3;
+      transition: background 0.3s ease;
+      margin-bottom: 15px;
+    }
+    button:hover {
+      background: #00d4a0;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Cyber Awareness Scoreboard</h1>
+  <div class="score" id="totalScore">Your Current Cyber Awareness Score: 0</div>
+
+  <!-- Buttons or links to next activities -->
+  <button id="btnAware">Play: Be Aware</button>
+  <button id="btnSecure">Play: Secure Your Space</button>
+  <button id="btnDispose">Play: Dispose Smartly</button>
+  <!-- Add other buttons as needed -->
+
+  <button id="resetBtn" style="background:#ff4f4f; margin-top: 40px;">Reset Score & Start Over</button>
+
+  <script>
+    const scoreDisplay = document.getElementById('totalScore');
+    const currentScore = Number(localStorage.getItem('cyberScore')) || 0;
+    scoreDisplay.textContent = "Your Current Cyber Awareness Score: " + currentScore;
+
+    // Navigate to activities
+    document.getElementById('btnAware').onclick = () => {
+      window.location.href = 'aware.html'; // your aware activity page
+    };
+    document.getElementById('btnSecure').onclick = () => {
+      window.location.href = 'secure.html'; // your secure activity page
+    };
+    document.getElementById('btnDispose').onclick = () => {
+      window.location.href = 'dispose.html'; // your dispose activity page
+    };
+
+    // Reset score and start over
+    document.getElementById('resetBtn').onclick = () => {
+      localStorage.removeItem('cyberScore');
+      window.location.reload();
+    };
+  </script>
+
+</body>
+</html>
